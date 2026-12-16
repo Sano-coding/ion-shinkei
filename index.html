@@ -196,6 +196,9 @@ aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-heig
     <button class="hbtn" id="restartBtn">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>はじめから
     </button>
+    <button class="hbtn" id="quitBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>中断
+    </button>
   </header>
   <div class="wrap">
     <main id="board" aria-label="カード"></main>
@@ -260,16 +263,14 @@ aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-heig
 
 <section id="confirmDlg" class="screen overlay" aria-label="はじめから">
   <div class="dialog" style="width:min(560px,100%)">
-    <div class="head"><h2>はじめからにする？</h2></div>
+    <div class="head"><h2 id="confirmTitle">はじめからにする？</h2></div>
     <div class="bodyd">
       <p class="explain" style="background:none">今のゲームは記録されずに終わります。</p>
       <div class="btnrow">
         <button class="btn ghost" id="confirmNo">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>つづける
         </button>
-        <button class="btn" id="confirmYes">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>はじめから
-        </button>
+        <button class="btn" id="confirmYes"></button>
       </div>
     </div>
   </div>
@@ -490,6 +491,12 @@ function canTakeAny(keys) {
   const flippedKeys = () => game.flipped.map((i) => game.cards[i]);
   const remainingKeys = () => game.cards.filter((_, i) => !game.taken.has(i));
 
+  // 少し待ってから動かす。その間に「はじめから」「中断」をしたら動かさない
+  function later(fn, ms) {
+    const current = game;
+    setTimeout(() => { if (game === current && !current.ended) fn(); }, ms);
+  }
+
   function show(id, on = true) {
     $(id).classList.toggle('on', on);
   }
@@ -542,7 +549,7 @@ function canTakeAny(keys) {
     const result = judgeFlip(ions);
     if (result.status === 'continue') return;
     game.busy = true;
-    setTimeout(() => (result.status === 'complete' ? openQuiz() : openMiss(result.reason)), FLIP_DELAY_MS);
+    later(() => (result.status === 'complete' ? openQuiz() : openMiss(result.reason)), FLIP_DELAY_MS);
   }
 
   function equationHtml(keys) {
@@ -569,7 +576,7 @@ function canTakeAny(keys) {
       const picked = choices[Number(btn.dataset.n)];
       [...$('choices').children].forEach((b, n) => { if (choices[n].correct) b.classList.add('right'); });
       if (!picked.correct) btn.classList.add('wrong');
-      setTimeout(() => (picked.correct ? takeCards(cat, an) : openMiss('formula', { cat, an })), ANSWER_DELAY_MS);
+      later(() => (picked.correct ? takeCards(cat, an) : openMiss('formula', { cat, an })), ANSWER_DELAY_MS);
     };
     show('quiz');
   }
@@ -589,7 +596,7 @@ function canTakeAny(keys) {
     renderSide();
     if (!canTakeAny(remainingKeys())) {
       game.busy = true;
-      setTimeout(finishGame, FLIP_DELAY_MS);
+      later(finishGame, FLIP_DELAY_MS);
     }
   }
 
@@ -669,13 +676,37 @@ function canTakeAny(keys) {
   $('backBtn').addEventListener('click', closeMiss);
   $('rulesBtn').addEventListener('click', () => show('rulesDlg'));
   $('rulesClose').addEventListener('click', () => show('rulesDlg', false));
-  $('restartBtn').addEventListener('click', () => show('confirmDlg'));
+  // 「はじめから」と「中断」は同じ確認ダイアログを使う。どちらも記録は残さない
+  const CONFIRM = {
+    restart: { title: 'はじめからにする？', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>', label: 'はじめから' },
+    quit: { title: 'ゲームを中断する？', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>', label: '中断する' },
+  };
+  let confirmMode = 'restart';
+
+  function openConfirm(mode) {
+    confirmMode = mode;
+    $('confirmTitle').textContent = CONFIRM[mode].title;
+    $('confirmYes').innerHTML = CONFIRM[mode].icon + CONFIRM[mode].label;
+    show('confirmDlg');
+  }
+
+  function quitGame() {
+    clearInterval(timerId);
+    game.ended = true;
+    renderRecords();
+    show('game', false);
+    show('start');
+  }
+
+  $('restartBtn').addEventListener('click', () => openConfirm('restart'));
+  $('quitBtn').addEventListener('click', () => openConfirm('quit'));
   $('confirmNo').addEventListener('click', () => show('confirmDlg', false));
   $('confirmYes').addEventListener('click', () => {
     show('confirmDlg', false);
     show('quiz', false);
     show('miss', false);
-    startGame();
+    if (confirmMode === 'quit') quitGame();
+    else startGame();
   });
   const boardObserver = new ResizeObserver(fitCards);
   boardObserver.observe($('board'));
