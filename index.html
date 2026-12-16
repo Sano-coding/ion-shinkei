@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>イオン神経衰弱</title>
+<meta name="claude:search" content="陽イオンと陰イオンのカードをめくり、電荷の合計を0にして組成式を答える神経衰弱ゲーム。iPad の横画面向けで、失敗の回数とかかった時間を自己ベストとして記録する。">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#483d8b;--deep:#3b3274;--night:#2a2457;--bg:#f0f8ff;--pos:#4682b4;--posInk:#2f5f8a;--neg:#cd5c5c;--negInk:#a33a3a;--gold:#ffd700;--line:#b0c4de;--sub:#4a5568;--miss:#b22222;--ok:#2e8b57;--cw:120px;--gap:14px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font-family:'BIZ UDPGothic','Hiragino Sans',sans-serif;color:#1f2a3a;background:var(--bg);touch-action:manipulation;-webkit-user-select:none;user-select:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+sup{font-size:.48em;vertical-align:0;position:relative;top:-.85em}
+sub{font-size:.6em;vertical-align:-.25em}
+svg{flex:none}
+.screen{position:fixed;inset:0;display:none}
+.screen.on{display:flex}
+.btn{height:56px;border:none;border-radius:14px;background:var(--purple);color:#fff;font-size:20px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 24px;box-shadow:0 4px 0 #2e2766}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #2e2766}
+.crown{margin-right:10px}
+
+/* スタート */
+#start{background:var(--deep);color:#fff}
+#start .left{flex:1;padding:6vh 4vw;display:flex;flex-direction:column;gap:3vh;justify-content:center;position:relative}
+#start .lead{margin:0;font-size:18px;color:var(--line)}
+#start h1{margin:0;font-size:clamp(40px,5vw,60px);line-height:1.1}
+#start .demo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#start .demo .mini{width:92px}
+#start .demo .mini .face{--cw:92px}
+#start .demo .sym{font-size:30px;font-weight:700}
+#start .demo .txt{font-size:18px;line-height:1.5}
+.rules{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:18px;line-height:1.5}
+.rules li{display:flex;gap:12px}
+.rules .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:700}
+#start .right{width:min(400px,36vw);flex:none;background:var(--bg);color:#1f2a3a;padding:5vh 3vw;display:flex;flex-direction:column;gap:22px;justify-content:center}
+.recbox{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 8px rgba(40,30,90,.15)}
+.recbox h2{margin:0 0 12px;font-size:18px;color:var(--purple)}
+.recrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid #e6e6fa}
+.recrow:last-of-type{border-bottom:none}
+.recrow .v{text-align:right;font-weight:700;font-size:22px}
+.recrow .v.big{font-size:30px;color:var(--purple)}
+.recrow .t{display:block;font-size:15px;font-weight:400;color:var(--sub)}
+.recbox .note{margin:10px 0 0;font-size:13px;color:var(--sub);line-height:1.6}
+
+/* ゲーム */
+#game{flex-direction:column}
+header{height:72px;flex:none;background:var(--purple);color:#fff;display:flex;align-items:center;gap:12px;padding:0 20px}
+header h1{margin:0;font-size:26px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1 small{font-size:14px;font-weight:400;opacity:.85;margin-left:8px}
+.pill{display:flex;align-items:baseline;gap:5px;background:rgba(255,255,255,.12);border-radius:10px;padding:7px 12px;white-space:nowrap;font-size:14px}
+.pill b{font-size:24px}
+.pill.time{align-items:center;background:none;border:1px solid rgba(255,255,255,.35)}
+.pill.time b{font-size:20px;font-variant-numeric:tabular-nums}
+.hbtn{height:48px;display:flex;align-items:center;gap:8px;padding:0 14px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:10px;font-size:16px;font-weight:700;white-space:nowrap}
+.wrap{flex:1;display:flex;gap:20px;padding:20px;min-height:0}
+#board{flex:1;display:grid;grid-template-columns:repeat(6,var(--cw));gap:var(--gap);align-content:center;justify-content:center;min-height:0}
+aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-height:0}
+.panel{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 1px 4px rgba(40,30,90,.12)}
+.panel h2{margin:0 0 10px;font-size:16px;color:var(--purple)}
+#flipList{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:26px;font-weight:700;min-height:38px}
+#flipList .plus{color:#708090}
+.totalrow{margin-top:10px;display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid #e6e6fa;padding-top:10px}
+.totalrow b{font-size:38px}
+#hint{margin:8px 0 0;font-size:15px;line-height:1.5;background:#fffacd;border-radius:8px;padding:8px 10px}
+#takenPanel{flex:1;overflow-y:auto}
+.taken{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chip{border:2px solid var(--line);border-radius:10px;padding:6px;text-align:center}
+.chip .f{font-size:22px;font-weight:700}
+.chip .n{font-size:13px;color:var(--sub);margin-top:4px}
+.empty{font-size:14px;color:var(--sub);margin:10px 0 0;line-height:1.5}
+.bestline{font-size:14px;color:var(--sub);display:flex;justify-content:space-between;gap:8px}
+.bestline b{color:var(--purple)}
+
+/* カード */
+.card{width:var(--cw);aspect-ratio:63/88;position:relative;padding:0;border:none;background:none;border-radius:calc(var(--cw)*.1)}
+.card .back,.card .face{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.card .back{border:3px solid #fff;background:var(--deep);box-shadow:0 2px 6px rgba(40,30,90,.25)}
+.card .back svg{width:100%;height:100%;display:block}
+.card .face{display:none}
+.card.up .back{display:none}
+.card.up .face{display:flex;box-shadow:0 0 0 4px var(--gold),0 6px 14px rgba(40,30,90,.25);animation:flip .25s ease-out}
+.card.gone .back,.card.gone .face{display:none}
+.card.gone{border:2px dashed var(--line);cursor:default}
+@keyframes flip{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.card.up .face{animation:none}}
+.face{background:#fff;border:4px solid;flex-direction:column}
+.face .band{height:calc(var(--cw)*.24);flex:none;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;font-size:max(11px,calc(var(--cw)*.105));font-weight:700}
+.face .badges{display:flex;gap:2px}
+.face .badge{width:calc(var(--cw)*.15);height:calc(var(--cw)*.15);border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cw)*.12);line-height:1}
+.face .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%}
+.face .sym{font-size:calc(var(--cw)*.37);font-weight:700;line-height:1}
+.face .name{font-size:max(10px,calc(var(--cw)*.097));font-weight:700;letter-spacing:-.02em;color:#1f2a3a}
+.mini{width:112px;flex:none}
+.mini .face{position:static;display:flex;aspect-ratio:63/88;border-radius:12px;--cw:112px}
+
+/* 重なる画面 */
+.overlay{background:rgba(42,36,87,.9);align-items:center;justify-content:center;padding:20px;z-index:10}
+.dialog{width:min(860px,100%);max-height:100%;overflow-y:auto;background:var(--bg);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.dialog .head{display:flex;align-items:center;gap:14px;padding:22px 34px;color:#fff;background:var(--purple)}
+.dialog .head h2{margin:0;font-size:30px;flex:1}
+.dialog .head span{font-size:16px}
+.dialog .bodyd{padding:26px 36px 32px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.cardsrow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.eq{font-size:18px;line-height:1.6;margin-left:8px}
+.eq b{font-size:34px}
+.q{margin:0;font-size:22px;font-weight:700}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.choice{height:88px;border:3px solid var(--line);background:#fff;border-radius:16px;display:flex;align-items:center;gap:18px;padding:0 22px;box-shadow:0 3px 0 var(--line)}
+.choice .letter{flex:none;width:44px;height:44px;border-radius:50%;background:var(--purple);color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.choice .f{font-size:38px;font-weight:700}
+.choice.right{border-color:var(--ok);background:#f0fff4}
+.choice.right .letter{background:var(--ok)}
+.choice.wrong{border-color:var(--miss);background:#fdf1f1}
+.choice.wrong .letter{background:var(--miss)}
+.small{margin:0;font-size:15px;color:var(--sub);text-align:center}
+.explain{margin:0;font-size:20px;line-height:1.6;text-align:center;background:#fffacd;border-radius:12px;padding:14px 22px}
+.dialog.miss .head{background:var(--miss)}
+.rulesd .rules .no{background:var(--purple);color:#fff}
+.btnrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn.ghost{background:#fff;color:var(--purple);border:2px solid var(--purple);box-shadow:none}
+
+/* 結果 */
+#result{background:var(--bg)}
+#result .left{width:min(420px,38vw);flex:none;background:var(--purple);color:#fff;padding:5vh 40px;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+#result .left p{margin:0}
+#result h2{margin:0;font-size:34px;line-height:1.2}
+.score{background:rgba(255,255,255,.1);border-radius:18px;padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.score .big{font-size:84px;line-height:1;color:var(--gold);font-weight:700}
+.score .big small{font-size:28px;color:#fff;margin-left:6px}
+.score .time{font-size:18px}
+.score .time b{font-size:26px}
+.newbest{margin-top:8px;background:var(--gold);color:var(--deep);border-radius:12px;padding:10px 14px}
+.newbest .t1{font-size:20px;font-weight:700}
+.newbest .t2{font-size:15px;margin-top:2px}
+.kv{display:flex;justify-content:space-between;font-size:17px}
+.kv.first{border-top:1px solid rgba(255,255,255,.25);padding-top:14px}
+#result .right{flex:1;padding:5vh 40px;display:flex;flex-direction:column;gap:24px;overflow-y:auto}
+#result .right h3{margin:0 0 12px;font-size:22px;color:var(--purple)}
+#result .taken{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#result .chip{background:#fff;padding:10px}
+#result .chip .f{font-size:28px}
+.leftover{background:#fff;border-radius:16px;padding:18px 22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.leftover .mini{width:72px}
+.leftover .mini .face{--cw:72px;border-width:3px}
+.leftover p{margin:0;font-size:16px;line-height:1.6;flex:1;min-width:220px}
+
+@media (orientation:portrait){
+  .wrap{flex-direction:column}
+  aside{width:auto;flex-direction:row;flex:none;height:230px}
+  aside>*{flex:1}
+  .bestline{display:none}
+  #start{flex-direction:column;overflow-y:auto}
+  #start .right{width:auto}
+  #result{flex-direction:column;overflow-y:auto}
+  #result .left{width:auto}
+}
+</style>
+</head>
+<body>
+
+<section id="start" class="screen on" aria-label="スタート">
+  <div class="left">
+    <p class="lead">化学基礎③　イオン結合</p>
+    <h1>イオン神経衰弱</h1>
+    <div class="demo" id="demo"></div>
+    <ol class="rules" id="rulesStart"></ol>
+  </div>
+  <div class="right">
+    <div class="recbox">
+      <h2>自分の記録</h2>
+      <div id="records"></div>
+      <p class="note">記録はこの iPad の中だけに残ります。先生やほかの人には送られません。</p>
+    </div>
+    <button class="btn" id="startBtn" style="height:72px;font-size:24px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>はじめる
+    </button>
+    <p class="small">カードは 18 枚。毎回ならび方が変わります。</p>
+  </div>
+</section>
+
+<section id="game" class="screen" aria-label="ゲーム">
+  <header>
+    <h1>イオン神経衰弱<small>化学基礎③</small></h1>
+    <div class="pill">失敗<b id="hMiss">0</b>回</div>
+    <div class="pill">残り<b id="hLeft">18</b>枚</div>
+    <div class="pill time">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>
+      <b id="hTime">0:00</b>
+    </div>
+    <button class="hbtn" id="rulesBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>ルール
+    </button>
+    <button class="hbtn" id="restartBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>はじめから
+    </button>
+  </header>
+  <div class="wrap">
+    <main id="board" aria-label="カード"></main>
+    <aside>
+      <section class="panel">
+        <h2>めくったカード</h2>
+        <div id="flipList"></div>
+        <div class="totalrow"><span style="font-size:15px">電荷の合計</span><b id="total">—</b></div>
+        <p id="hint">カードをタップしてめくろう。</p>
+      </section>
+      <section class="panel" id="takenPanel">
+        <h2>取った組成式</h2>
+        <div class="taken" id="takenList"></div>
+        <p class="empty">取った組成式は、プリントの「取った組成式」の欄にも書こう。</p>
+      </section>
+      <div class="bestline"><span>自己ベスト</span><b id="bestLine">まだなし</b></div>
+    </aside>
+  </div>
+</section>
+
+<section id="quiz" class="screen overlay" aria-label="組成式の4択">
+  <div class="dialog">
+    <div class="head"><h2>電荷の合計が 0 になった！</h2><span id="qMiss"></span></div>
+    <div class="bodyd">
+      <div class="cardsrow" id="qCards"></div>
+      <p class="q">正しい組成式はどれ？</p>
+      <div class="choices" id="choices"></div>
+      <p class="small">まちがえると失敗 1 回。正しい答えを見せて、カードは裏にもどります。</p>
+    </div>
+  </div>
+</section>
+
+<section id="miss" class="screen overlay" aria-label="失敗">
+  <div class="dialog miss" style="width:min(780px,100%)">
+    <div class="head">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>
+      <h2 id="mTitle"></h2><span id="mCount"></span>
+    </div>
+    <div class="bodyd">
+      <div class="cardsrow" id="mCards"></div>
+      <p class="explain" id="mText"></p>
+      <button class="btn" id="backBtn" style="min-width:320px;height:64px;font-size:22px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>カードを裏にもどす
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="rulesDlg" class="screen overlay" aria-label="ルール">
+  <div class="dialog rulesd" style="width:min(760px,100%)">
+    <div class="head"><h2>ルール</h2></div>
+    <div class="bodyd" style="align-items:stretch">
+      <ol class="rules" id="rulesGame"></ol>
+      <div class="btnrow">
+        <button class="btn" id="rulesClose">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>わかった
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="confirmDlg" class="screen overlay" aria-label="はじめから">
+  <div class="dialog" style="width:min(560px,100%)">
+    <div class="head"><h2>はじめからにする？</h2></div>
+    <div class="bodyd">
+      <p class="explain" style="background:none">今のゲームは記録されずに終わります。</p>
+      <div class="btnrow">
+        <button class="btn ghost" id="confirmNo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>つづける
+        </button>
+        <button class="btn" id="confirmYes">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>はじめから
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="screen" aria-label="結果">
+  <div class="left">
+    <p style="font-size:18px;color:#e6e6fa">ゲーム終了</p>
+    <h2 id="rHead"></h2>
+    <div class="score">
+      <span style="font-size:18px">今回の失敗</span>
+      <span class="big"><span id="rMiss"></span><small>回</small></span>
+      <span class="time">かかった時間　<b id="rTime"></b></span>
+      <div class="newbest" id="rBest">
+        <div class="t1"><span class="crown">👑</span>自己ベスト更新！</div>
+        <div class="t2" id="rBestText"></div>
+      </div>
+    </div>
+    <div class="kv first"><span>取ったカード</span><b id="rTaken"></b></div>
+    <div class="kv"><span>残ったカード</span><b id="rLeftN"></b></div>
+    <div style="flex:1"></div>
+    <button class="btn ghost" id="againBtn" style="height:68px;font-size:22px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>もう一度あそぶ
+    </button>
+  </div>
+  <div class="right">
+    <section>
+      <h3 id="rTakenHead"></h3>
+      <div class="taken" id="rTakenList"></div>
+      <p class="small" style="text-align:left;margin-top:12px">プリントの「取った組成式」の欄に書き写そう。</p>
+    </section>
+    <section class="leftover" id="rLeftBox">
+      <div class="cardsrow" id="rLeftCards" style="gap:10px"></div>
+      <p id="rLeftText"></p>
+    </section>
+  </div>
+</section>
+
+<script id="logic">
+// ===== ゲームのきまり（画面を使わない部分。作成用/test_ion_logic.mjs で確かめる） =====
+// イオン: 式・電荷・名前・多原子イオンか
+const ION = {
+  Na: { base: 'Na', charge: 1, name: 'ナトリウムイオン' },
+  K: { base: 'K', charge: 1, name: 'カリウムイオン' },
+  Mg: { base: 'Mg', charge: 2, name: 'マグネシウムイオン' },
+  Ca: { base: 'Ca', charge: 2, name: 'カルシウムイオン' },
+  Cl: { base: 'Cl', charge: -1, name: '塩化物イオン' },
+  OH: { base: 'OH', charge: -1, name: '水酸化物イオン', poly: true },
+  F: { base: 'F', charge: -1, name: 'フッ化物イオン' },
+  O: { base: 'O', charge: -2, name: '酸化物イオン' },
+  S: { base: 'S', charge: -2, name: '硫化物イオン' },
+};
+// 1ゲーム18枚（＋と−の合計はどちらも13）
+const DECK = { Na: 3, K: 2, Mg: 2, Ca: 2, Cl: 2, OH: 2, F: 1, O: 2, S: 2 };
+const MAX_FLIPS = 3;
+
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildDeck() {
+  return shuffle(Object.entries(DECK).flatMap(([k, n]) => Array(n).fill(k)));
+}
+
+// めくったイオン（めくった順）から、続ける／成功／失敗を決める
+function judgeFlip(ions) {
+  const sum = ions.reduce((s, i) => s + i.charge, 0);
+  if (ions.length === 2) {
+    const pos = ions.filter((i) => i.charge > 0).length;
+    if (pos === 2) return { status: 'miss', reason: 'pospos' };
+    if (pos === 0) return { status: 'miss', reason: 'negneg' };
+  }
+  if (new Set(ions.map((i) => i.key)).size > 2) return { status: 'miss', reason: 'third' };
+  if (ions.length >= 2 && sum === 0) return { status: 'complete' };
+  if (ions.length >= MAX_FLIPS) return { status: 'miss', reason: 'notzero' };
+  return { status: 'continue' };
+}
+
+// 組成式の部品 [文字, 下付きの数] の並び
+function formulaParts(cat, an, nCat, nAn, paren = true) {
+  const part = (key, n) => {
+    const { base, poly } = ION[key];
+    if (n === 1) return [base, ''];
+    return [poly && paren ? `(${base})` : base, String(n)];
+  };
+  return [part(cat, nCat), part(an, nAn)];
+}
+
+// 陽イオンと陰イオンから組成式と名前（価数は1か2なので、これで最小の整数比になる）
+function compound(cat, an) {
+  const zc = ION[cat].charge;
+  const za = -ION[an].charge;
+  const [nCat, nAn] = zc === za ? [1, 1] : [za, zc];
+  const name = ION[an].name.replace(/物イオン$/, '') + ION[cat].name.replace(/イオン$/, '');
+  return { parts: formulaParts(cat, an, nCat, nAn), name, nCat, nAn };
+}
+
+// 4択：正解1つ＋よくあるまちがい3つ（数の付け忘れ・逆・約分し忘れ、OH は括弧の付け忘れ）
+function choicesFor(cat, an) {
+  const right = compound(cat, an);
+  const ratios = [[1, 1], [1, 2], [2, 1], [2, 2]].filter(([c, a]) => c !== right.nCat || a !== right.nAn);
+  let wrong = ratios.map(([c, a]) => formulaParts(cat, an, c, a));
+  if (ION[an].poly && right.nAn === 2) {
+    wrong = [formulaParts(cat, an, right.nCat, 2, false), formulaParts(cat, an, 1, 1), formulaParts(cat, an, 2, 1)];
+  }
+  return shuffle([{ parts: right.parts, correct: true }, ...wrong.map((parts) => ({ parts, correct: false }))]);
+}
+
+// 自己ベストより良いか：失敗の回数が少ないほう、同じなら時間が短いほう
+function isBetter(cur, best) {
+  if (!best) return true;
+  if (cur.misses !== best.misses) return cur.misses < best.misses;
+  return cur.seconds < best.seconds;
+}
+
+// 残りのカードで、取れる組み合わせが1つでもあるか
+function canTakeAny(keys) {
+  const count = (k) => keys.filter((x) => x === k).length;
+  const cats = Object.keys(ION).filter((k) => ION[k].charge > 0);
+  const ans = Object.keys(ION).filter((k) => ION[k].charge < 0);
+  return cats.some((c) => ans.some((a) => {
+    const { nCat, nAn } = compound(c, a);
+    return count(c) >= nCat && count(a) >= nAn;
+  }));
+}
+</script>
+
+<script>
+{
+  // ===== 記録（iPad の中に保存。あとで送信先を足すときはこの2つの関数だけを直す） =====
+  const STORE_KEY = 'ionShinkei.v1';
+  const EMPTY_RECORDS = { best: null, last: null, plays: 0 };
+
+  function loadRecords() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      const r = raw ? JSON.parse(raw) : null;
+      return r && typeof r === 'object' ? { ...EMPTY_RECORDS, ...r } : { ...EMPTY_RECORDS };
+    } catch (e) {
+      console.warn('記録を読めませんでした', e);
+      return { ...EMPTY_RECORDS };
+    }
+  }
+
+  function saveResult(result) {
+    const rec = loadRecords();
+    const isNew = isBetter(result, rec.best);
+    const next = { best: isNew ? result : rec.best, last: result, plays: rec.plays + 1 };
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(next));
+    } catch (e) {
+      console.warn('記録を保存できませんでした', e);
+    }
+    return { isNew, prevBest: rec.best };
+  }
+
+  // ===== 表示の部品 =====
+  const $ = (id) => document.getElementById(id);
+  const FLIP_DELAY_MS = 650;
+  const ANSWER_DELAY_MS = 900;
+  const COLOR = {
+    pos: { band: '#4682b4', ink: '#2f5f8a', kind: '陽イオン', sign: '+' },
+    neg: { band: '#cd5c5c', ink: '#a33a3a', kind: '陰イオン', sign: '−' },
+  };
+  const colorOf = (key) => (ION[key].charge > 0 ? COLOR.pos : COLOR.neg);
+  const chargeText = (key) => {
+    const z = Math.abs(ION[key].charge);
+    return (z === 1 ? '' : z) + colorOf(key).sign;
+  };
+  const symHtml = (key) => `${ION[key].base}<sup>${chargeText(key)}</sup>`;
+  const formulaHtml = (parts) => parts.map(([t, n]) => t + (n ? `<sub>${n}</sub>` : '')).join('');
+  const signed = (n) => (n > 0 ? `＋${n}` : n < 0 ? `−${-n}` : '0');
+  const fmtTime = (s) => `${Math.floor(s / 60)}分${String(s % 60).padStart(2, '0')}秒`;
+  const fmtClock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const recText = (r) => `失敗 ${r.misses}回・${fmtTime(r.seconds)}`;
+
+  function faceHtml(key, withName = true) {
+    const c = colorOf(key);
+    const badges = Array(Math.abs(ION[key].charge)).fill(`<span class="badge" style="color:${c.ink}">${c.sign}</span>`).join('');
+    return `<div class="face" style="border-color:${c.band}">
+      <div class="band" style="background:${c.band}"><span>${c.kind}</span><span class="badges">${badges}</span></div>
+      <div class="body"><div class="sym" style="color:${c.ink}">${symHtml(key)}</div>${withName ? `<div class="name">${ION[key].name}</div>` : ''}</div>
+    </div>`;
+  }
+  const miniHtml = (key) => `<div class="mini">${faceHtml(key, false)}</div>`;
+
+  const BACK_SVG = `<svg viewBox="0 0 120 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#6a5acd" stroke-width="2.5"><circle cx="30" cy="30" r="15"/><circle cx="90" cy="70" r="15"/><circle cx="30" cy="110" r="15"/><circle cx="90" cy="150" r="15"/></g>
+    <g fill="#9370db"><circle cx="30" cy="30" r="5"/><circle cx="90" cy="70" r="5"/><circle cx="30" cy="110" r="5"/><circle cx="90" cy="150" r="5"/></g>
+    <g fill="#b0c4de"><circle cx="45" cy="30" r="3"/><circle cx="75" cy="70" r="3"/><circle cx="45" cy="110" r="3"/><circle cx="75" cy="150" r="3"/></g></svg>`;
+
+  const RULES = [
+    'カードをタップしてめくる。電荷の合計が <b>0</b> になるまでめくる（最大 3 枚）。',
+    '0 になったら、正しい組成式を 4 つから選ぶ。当たればカードが取れる。',
+    '失敗：陽イオンどうし／陰イオンどうし／3種類目のイオン／3枚めくっても 0 にならない／組成式の選びまちがい。',
+    '取れる組み合わせがなくなったら終わり。<b>失敗の回数が少ないほどよい。</b>同じ回数なら、時間が短いほうが上。',
+  ];
+  const rulesHtml = RULES.map((r, i) => `<li><span class="no">${i + 1}</span><span>${r}</span></li>`).join('');
+
+  const MISS_TEXT = {
+    pospos: ['陽イオンどうし', '＋どうしは引き合わないので、電荷の合計は 0 にならない。<br>陽イオンと陰イオンを1枚ずつめくろう。'],
+    negneg: ['陰イオンどうし', '−どうしは引き合わないので、電荷の合計は 0 にならない。<br>陽イオンと陰イオンを1枚ずつめくろう。'],
+    third: ['3種類目のイオン', '使えるイオンは2種類まで。<br>3枚目は、もうめくったイオンと同じ種類を探そう。'],
+    notzero: ['3枚で 0 にならない', '3枚めくっても、電荷の合計が 0 にならなかった。<br>どちらのイオンが2つ必要か、価数から考えよう。'],
+    formula: ['組成式の選びまちがい', ''],
+  };
+
+  // ===== ゲームの状態 =====
+  let game = null;
+  let timerId = null;
+
+  const elapsed = () => Math.floor((Date.now() - game.startedAt) / 1000);
+  const flippedKeys = () => game.flipped.map((i) => game.cards[i]);
+  const remainingKeys = () => game.cards.filter((_, i) => !game.taken.has(i));
+
+  function show(id, on = true) {
+    $(id).classList.toggle('on', on);
+  }
+
+  function renderRecords() {
+    const rec = loadRecords();
+    const row = (label, r, big) => `<div class="recrow"><span style="font-size:16px">${label}</span>${r
+      ? `<span class="v${big ? ' big' : ''}">${big ? '<span class="crown">👑</span>' : ''}失敗 ${r.misses}回<span class="t">${fmtTime(r.seconds)}</span></span>`
+      : '<span class="v" style="font-size:16px;font-weight:400;color:#4a5568">まだなし</span>'}</div>`;
+    $('records').innerHTML = row('自己ベスト', rec.best, true) + row('前回', rec.last, false)
+      + `<div class="recrow"><span style="font-size:16px">遊んだ回数</span><span class="v">${rec.plays}回</span></div>`;
+    $('bestLine').innerHTML = rec.best ? `<span class="crown">👑</span>失敗 ${rec.best.misses}回・${fmtTime(rec.best.seconds)}` : 'まだなし';
+  }
+
+  function startGame() {
+    game = { cards: buildDeck(), flipped: [], taken: new Set(), compounds: [], misses: 0, startedAt: Date.now(), busy: false };
+    $('board').innerHTML = game.cards.map((key, i) => `<button class="card" data-i="${i}" aria-label="カード ${i + 1}">
+      <div class="back">${BACK_SVG}</div>${faceHtml(key)}</button>`).join('');
+    renderRecords();
+    renderSide();
+    show('start', false);
+    show('result', false);
+    show('game');
+    clearInterval(timerId);
+    timerId = setInterval(() => { $('hTime').textContent = fmtClock(elapsed()); }, 1000);
+    $('hTime').textContent = '0:00';
+    fitCards();
+  }
+
+  function renderSide() {
+    const keys = flippedKeys();
+    $('hMiss').textContent = game.misses;
+    $('hLeft').textContent = remainingKeys().length;
+    $('flipList').innerHTML = keys.map((k) => `<span style="color:${colorOf(k).ink}">${symHtml(k)}</span>`).join('<span class="plus">＋</span>');
+    const sum = keys.reduce((s, k) => s + ION[k].charge, 0);
+    $('total').textContent = keys.length ? signed(sum) : '—';
+    $('total').style.color = sum > 0 ? COLOR.pos.ink : sum < 0 ? COLOR.neg.ink : '#483d8b';
+    $('hint').textContent = keys.length === 0 ? 'カードをタップしてめくろう。'
+      : keys.length === 1 ? 'もう1枚めくろう。'
+      : 'まだ 0 ではない。もう1枚めくろう（あと1枚まで）';
+    $('takenList').innerHTML = game.compounds.map((c) => `<div class="chip"><div class="f">${formulaHtml(c.parts)}</div><div class="n">${c.name}</div></div>`).join('');
+  }
+
+  function onCardTap(i) {
+    if (game.busy || game.taken.has(i) || game.flipped.includes(i)) return;
+    game.flipped.push(i);
+    $('board').children[i].classList.add('up');
+    renderSide();
+    const ions = flippedKeys().map((key) => ({ key, ...ION[key] }));
+    const result = judgeFlip(ions);
+    if (result.status === 'continue') return;
+    game.busy = true;
+    setTimeout(() => (result.status === 'complete' ? openQuiz() : openMiss(result.reason)), FLIP_DELAY_MS);
+  }
+
+  function equationHtml(keys) {
+    const sum = keys.reduce((s, k) => s + ION[k].charge, 0);
+    return `<div class="eq">${keys.map((k) => `（${signed(ION[k].charge)}）`).join('＋')}<br>＝ <b style="color:${sum === 0 ? '#483d8b' : '#b22222'}">${signed(sum)}</b></div>`;
+  }
+
+  function pairOf(keys) {
+    return { cat: keys.find((k) => ION[k].charge > 0), an: keys.find((k) => ION[k].charge < 0) };
+  }
+
+  function openQuiz() {
+    const keys = flippedKeys();
+    const { cat, an } = pairOf(keys);
+    const choices = choicesFor(cat, an);
+    let answered = false;
+    $('qMiss').textContent = `失敗 ${game.misses}回`;
+    $('qCards').innerHTML = keys.map(miniHtml).join('') + equationHtml(keys);
+    $('choices').innerHTML = choices.map((c, n) => `<button class="choice" data-n="${n}"><span class="letter">${'ABCD'[n]}</span><span class="f">${formulaHtml(c.parts)}</span></button>`).join('');
+    $('choices').onclick = (e) => {
+      const btn = e.target.closest('.choice');
+      if (!btn || answered) return;
+      answered = true;
+      const picked = choices[Number(btn.dataset.n)];
+      [...$('choices').children].forEach((b, n) => { if (choices[n].correct) b.classList.add('right'); });
+      if (!picked.correct) btn.classList.add('wrong');
+      setTimeout(() => (picked.correct ? takeCards(cat, an) : openMiss('formula', { cat, an })), ANSWER_DELAY_MS);
+    };
+    show('quiz');
+  }
+
+  function takeCards(cat, an) {
+    show('quiz', false);
+    game.flipped.forEach((i) => {
+      game.taken.add(i);
+      const el = $('board').children[i];
+      el.classList.remove('up');
+      el.classList.add('gone');
+      el.disabled = true;
+    });
+    game.flipped = [];
+    game.compounds.push(compound(cat, an));
+    game.busy = false;
+    renderSide();
+    if (!canTakeAny(remainingKeys())) {
+      game.busy = true;
+      setTimeout(finishGame, FLIP_DELAY_MS);
+    }
+  }
+
+  function openMiss(reason, pair) {
+    show('quiz', false);
+    game.misses += 1;
+    const keys = flippedKeys();
+    const [title, text] = MISS_TEXT[reason];
+    $('mTitle').textContent = `失敗：${title}`;
+    $('mCount').textContent = `失敗 ${game.misses}回目`;
+    $('mCards').innerHTML = keys.map(miniHtml).join('') + equationHtml(keys);
+    if (reason === 'formula') {
+      const c = compound(pair.cat, pair.an);
+      $('mText').innerHTML = `正しい組成式は <b style="font-size:28px">${formulaHtml(c.parts)}</b>（${c.name}）`;
+    } else {
+      $('mText').innerHTML = text;
+    }
+    renderSide();
+    show('miss');
+  }
+
+  function closeMiss() {
+    show('miss', false);
+    game.flipped.forEach((i) => $('board').children[i].classList.remove('up'));
+    game.flipped = [];
+    game.busy = false;
+    renderSide();
+  }
+
+  function finishGame() {
+    clearInterval(timerId);
+    const result = { misses: game.misses, seconds: elapsed() };
+    const { isNew, prevBest } = saveResult(result);
+    const left = remainingKeys();
+    $('rHead').innerHTML = left.length ? '取れる組み合わせが<br>なくなった！' : '全部のカードを<br>取った！';
+    $('rMiss').textContent = result.misses;
+    $('rTime').textContent = fmtTime(result.seconds);
+    $('rBest').style.display = isNew ? '' : 'none';
+    $('rBestText').textContent = prevBest ? `${recText(prevBest)} → ${result.misses}回・${fmtTime(result.seconds)}` : 'はじめての記録';
+    $('rTaken').textContent = `${game.cards.length - left.length}枚`;
+    $('rLeftN').textContent = `${left.length}枚`;
+    $('rTakenHead').textContent = `取った組成式（${game.compounds.length}つ）`;
+    $('rTakenList').innerHTML = game.compounds.map((c) => `<div class="chip"><div class="f">${formulaHtml(c.parts)}</div><div class="n">${c.name}</div></div>`).join('');
+    $('rLeftBox').style.display = left.length ? '' : 'none';
+    $('rLeftCards').innerHTML = left.map(miniHtml).join('');
+    $('rLeftText').innerHTML = `<b style="color:#483d8b;font-size:19px">残ったカード ${left.length}枚</b><br>このカードでは、電荷の合計が 0 になる組み合わせを作れない。`;
+    renderRecords();
+    show('game', false);
+    show('result');
+  }
+
+  // カードの大きさを画面に合わせる
+  function fitCards() {
+    const board = $('board');
+    if (!board.clientWidth) return;
+    const W = board.clientWidth;
+    const H = board.clientHeight;
+    const gap = Math.max(8, Math.min(16, W * 0.016));
+    const cw = Math.floor(Math.min((W - 5 * gap) / 6, ((H - 2 * gap) / 3) * 63 / 88));
+    document.documentElement.style.setProperty('--cw', `${cw}px`);
+    document.documentElement.style.setProperty('--gap', `${gap}px`);
+  }
+
+  // ===== はじめに =====
+  $('demo').innerHTML = `${miniHtml('Na')}<span class="sym">＋</span>${miniHtml('Cl')}<span class="sym">→</span>
+    <div class="txt">電荷の合計 <b style="font-size:30px;color:#ffd700">0</b><br>組成式は <b style="font-size:30px">NaCl</b></div>`;
+  $('rulesStart').innerHTML = rulesHtml;
+  $('rulesGame').innerHTML = rulesHtml;
+  renderRecords();
+
+  $('startBtn').addEventListener('click', startGame);
+  $('againBtn').addEventListener('click', startGame);
+  $('board').addEventListener('click', (e) => {
+    const card = e.target.closest('.card');
+    if (card) onCardTap(Number(card.dataset.i));
+  });
+  $('backBtn').addEventListener('click', closeMiss);
+  $('rulesBtn').addEventListener('click', () => show('rulesDlg'));
+  $('rulesClose').addEventListener('click', () => show('rulesDlg', false));
+  $('restartBtn').addEventListener('click', () => show('confirmDlg'));
+  $('confirmNo').addEventListener('click', () => show('confirmDlg', false));
+  $('confirmYes').addEventListener('click', () => {
+    show('confirmDlg', false);
+    show('quiz', false);
+    show('miss', false);
+    startGame();
+  });
+  const boardObserver = new ResizeObserver(fitCards);
+  boardObserver.observe($('board'));
+}
+</script>
+</body>
+</html>
