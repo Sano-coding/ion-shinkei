@@ -27,29 +27,51 @@ svg{flex:none}
 #start .left{flex:1;padding:6vh 4vw;display:flex;flex-direction:column;gap:3vh;justify-content:center;position:relative}
 #start .lead{margin:0;font-size:18px;color:var(--line)}
 #start h1{margin:0;font-size:clamp(40px,5vw,60px);line-height:1.1}
-#start .demo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-#start .demo .mini{width:92px}
-#start .demo .mini .face{--cw:92px}
-#start .demo .sym{font-size:30px;font-weight:700}
-#start .demo .txt{font-size:18px;line-height:1.5}
+#start .pick{margin:0;font-size:20px;font-weight:700}
+#start .foot{margin:0;font-size:15px;color:var(--line)}
+.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.course{border:none;border-radius:20px;background:var(--bg);color:#1f2a3a;padding:0;text-align:left;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 6px 0 var(--night);position:relative}
+.course .cbody{flex:1;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.course .ctitle{font-size:28px;font-weight:700;color:var(--purple);display:flex;align-items:center;gap:8px}
+.course .tags{display:flex;gap:8px;flex-wrap:wrap}
+.course .tags span{background:#e6e6fa;border-radius:8px;padding:5px 10px;font-size:16px}
+.course .desc{font-size:16px;color:var(--sub);line-height:1.5}
+.course .ions{font-size:20px;font-weight:700}
+.course .go{min-height:60px;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:700}
+.course.high{background:#fff8dc;box-shadow:0 0 0 4px var(--gold),0 6px 0 4px var(--night)}
+.course.high .ctitle{color:#a0522d}
+.course.high .tags span{background:#f5deb3}
+.course.high .go{background:#a0522d}
+.course .newtag{position:absolute;top:14px;right:14px;background:var(--gold);color:var(--deep);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.course.locked{border:2px dashed rgba(255,255,255,.4);background:rgba(255,255,255,.07);color:var(--line);box-shadow:none;cursor:default}
+.course.locked .ctitle,.course.locked .desc{color:var(--line)}
+.course.locked .tags span{background:rgba(255,255,255,.1)}
+.course.locked .go{background:rgba(0,0,0,.25);color:var(--gold);font-size:16px;line-height:1.4;text-align:center;padding:8px 14px}
+.course .pos{color:var(--pos)}.course .neg{color:var(--neg)}
+.course.locked .pos,.course.locked .neg{color:var(--line)}
 .rules{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:18px;line-height:1.5}
 .rules li{display:flex;gap:12px}
 .rules .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:700}
-#start .right{width:min(400px,36vw);flex:none;background:var(--bg);color:#1f2a3a;padding:5vh 3vw;display:flex;flex-direction:column;gap:22px;justify-content:center}
-.recbox{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 8px rgba(40,30,90,.15)}
+#start .right{width:min(380px,32vw);flex:none;background:var(--bg);color:#1f2a3a;padding:4vh 2.5vw;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.recbox{background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 2px 8px rgba(40,30,90,.15)}
+.recbox.high h2{color:#a0522d}
+.recrow .goal{font-size:15px;font-weight:700;color:var(--negInk);white-space:nowrap}
+.recrow>span:first-child{white-space:nowrap}
+.recrow .clear{display:flex;align-items:center;gap:6px;color:var(--ok);font-weight:700;font-size:16px}
 .recbox h2{margin:0 0 12px;font-size:18px;color:var(--purple)}
 .recrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid #e6e6fa}
 .recrow:last-of-type{border-bottom:none}
 .recrow .v{text-align:right;font-weight:700;font-size:22px}
 .recrow .v.big{font-size:30px;color:var(--purple)}
 .recrow .t{display:block;font-size:15px;font-weight:400;color:var(--sub)}
-.recbox .note{margin:10px 0 0;font-size:13px;color:var(--sub);line-height:1.6}
+.note{margin:0;font-size:13px;color:var(--sub);line-height:1.6}
 
 /* ゲーム */
 #game{flex-direction:column}
 header{height:72px;flex:none;background:var(--purple);color:#fff;display:flex;align-items:center;gap:12px;padding:0 20px}
 header h1{margin:0;font-size:26px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header h1 small{font-size:14px;font-weight:400;opacity:.85;margin-left:8px}
+.hightag{background:var(--gold);color:var(--deep);border-radius:8px;padding:5px 10px;font-size:15px;font-weight:700;white-space:nowrap}
 .pill{display:flex;align-items:baseline;gap:5px;background:rgba(255,255,255,.12);border-radius:10px;padding:7px 12px;white-space:nowrap;font-size:14px}
 .pill b{font-size:24px}
 .pill.time{align-items:center;background:none;border:1px solid rgba(255,255,255,.35)}
@@ -60,7 +82,14 @@ header h1 small{font-size:14px;font-weight:400;opacity:.85;margin-left:8px}
 aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-height:0}
 .panel{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 1px 4px rgba(40,30,90,.12)}
 .panel h2{margin:0 0 10px;font-size:16px;color:var(--purple)}
+.flipHead{display:flex;justify-content:space-between;align-items:baseline}
+.flipHead span{font-size:15px;color:var(--sub)}
+.flipHead b{font-size:22px;color:var(--purple)}
+.dots{display:flex;gap:6px;margin:-4px 0 10px}
+.dots span{flex:1;height:6px;border-radius:3px;background:#e6e6fa}
+.dots span.on{background:var(--purple)}
 #flipList{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:26px;font-weight:700;min-height:38px}
+#flipList.long{font-size:19px}
 #flipList .plus{color:#708090}
 .totalrow{margin-top:10px;display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid #e6e6fa;padding-top:10px}
 .totalrow b{font-size:38px}
@@ -90,9 +119,15 @@ aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-heig
 .face .band{height:calc(var(--cw)*.24);flex:none;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;font-size:max(11px,calc(var(--cw)*.105));font-weight:700}
 .face .badges{display:flex;gap:2px}
 .face .badge{width:calc(var(--cw)*.15);height:calc(var(--cw)*.15);border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cw)*.12);line-height:1}
+.face .band>span:first-child{white-space:nowrap}
+.face .badges.many{gap:1px}
+.face .badges.many .badge{width:calc(var(--cw)*.1);height:calc(var(--cw)*.1);font-size:calc(var(--cw)*.085)}
 .face .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%}
 .face .sym{font-size:calc(var(--cw)*.37);font-weight:700;line-height:1}
-.face .name{font-size:max(10px,calc(var(--cw)*.097));font-weight:700;letter-spacing:-.02em;color:#1f2a3a}
+.face .name{font-size:max(10px,calc(var(--cw)*.097));font-weight:700;letter-spacing:-.02em;color:#1f2a3a;text-align:center;line-height:1.25}
+.face.poly .sym{font-size:calc(var(--cw)*.29)}
+.face.cx .sym{font-size:calc(var(--cw)*.135);letter-spacing:-.03em;white-space:nowrap}
+.face.cx .name{font-size:max(9px,calc(var(--cw)*.088))}
 .mini{width:112px;flex:none}
 .mini .face{position:static;display:flex;aspect-ratio:63/88;border-radius:12px;--cw:112px}
 
@@ -118,6 +153,8 @@ aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-heig
 .small{margin:0;font-size:15px;color:var(--sub);text-align:center}
 .explain{margin:0;font-size:20px;line-height:1.6;text-align:center;background:#fffacd;border-radius:12px;padding:14px 22px}
 .dialog.miss .head{background:var(--miss)}
+.dialog.nocomp .head{background:#a0522d}
+.unlocked{margin-top:4px;background:#fff8dc;color:#a0522d;border:3px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
 .rulesd .rules .no{background:var(--purple);color:#fff}
 .btnrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .btn.ghost{background:#fff;color:var(--purple);border:2px solid var(--purple);box-shadow:none}
@@ -153,6 +190,7 @@ aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-heig
   aside>*{flex:1}
   .bestline{display:none}
   #start{flex-direction:column;overflow-y:auto}
+  .courses{grid-template-columns:1fr}
   #start .right{width:auto}
   #result{flex-direction:column;overflow-y:auto}
   #result .left{width:auto}
@@ -165,27 +203,58 @@ aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-heig
   <div class="left">
     <p class="lead">化学基礎③　イオン結合</p>
     <h1>イオン神経衰弱</h1>
-    <div class="demo" id="demo"></div>
-    <ol class="rules" id="rulesStart"></ol>
+    <p class="pick">コースを選ぼう</p>
+    <div class="courses">
+      <button class="course" id="startNormal">
+        <div class="cbody">
+          <div class="ctitle">通常コース</div>
+          <div class="tags"><span>カード <b>18</b>枚</span><span>めくれる <b>最大3</b>枚</span></div>
+          <div class="desc">1価・2価のイオン 9種類</div>
+          <div class="ions"><span class="pos">Na<sup>+</sup>　Mg<sup>2+</sup></span>　<span class="neg">Cl<sup>−</sup>　OH<sup>−</sup>　O<sup>2−</sup></span> …</div>
+        </div>
+        <div class="go"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>はじめる</div>
+      </button>
+      <button class="course high" id="startHigh">
+        <span class="newtag">選べるようになった！</span>
+        <div class="cbody">
+          <div class="ctitle">ハイレベルコース</div>
+          <div class="tags"><span>カード <b>24</b>枚</span><span>めくれる <b>最大5</b>枚</span></div>
+          <div class="desc">3価・多原子・錯イオンも 13種類</div>
+          <div class="ions"><span class="pos">Al<sup>3+</sup>　NH<sub>4</sub><sup>+</sup></span>　<span class="neg">SO<sub>4</sub><sup>2−</sup>　PO<sub>4</sub><sup>3−</sup></span> …</div>
+        </div>
+        <div class="go"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>ちょうせんする</div>
+      </button>
+      <button class="course locked" id="lockedHigh" disabled aria-label="ハイレベルコース（まだ選べない）">
+        <div class="cbody">
+          <div class="ctitle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>ハイレベルコース</div>
+          <div class="tags"><span>カード 24枚</span><span>めくれる 最大5枚</span></div>
+          <div class="desc">3価・多原子・錯イオンも 13種類</div>
+          <div class="ions">？？？　？？？ …</div>
+        </div>
+        <div class="go">通常コースを 失敗3回以内 で<br>終えると選べる</div>
+      </button>
+    </div>
+    <p class="foot">ルールはゲームの画面の「ルール」ボタンで見られます。毎回カードのならび方が変わります。</p>
   </div>
   <div class="right">
     <div class="recbox">
-      <h2>自分の記録</h2>
-      <div id="records"></div>
-      <p class="note">記録はこの iPad の中だけに残ります。先生やほかの人には送られません。</p>
+      <h2>通常コースの記録</h2>
+      <div id="recNormal"></div>
     </div>
-    <button class="btn" id="startBtn" style="height:72px;font-size:24px">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>はじめる
-    </button>
-    <p class="small">カードは 18 枚。毎回ならび方が変わります。</p>
+    <div class="recbox high">
+      <h2>ハイレベルコースの記録</h2>
+      <div id="recHigh"></div>
+    </div>
+    <p class="note">記録はこの iPad の中だけに残ります。先生やほかの人には送られません。</p>
   </div>
 </section>
 
 <section id="game" class="screen" aria-label="ゲーム">
   <header>
     <h1>イオン神経衰弱<small>化学基礎③</small></h1>
+    <span class="hightag" id="hTag">ハイレベル</span>
     <div class="pill">失敗<b id="hMiss">0</b>回</div>
-    <div class="pill">残り<b id="hLeft">18</b>枚</div>
+    <div class="pill">残り<b id="hLeft"></b>枚</div>
     <div class="pill time">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>
       <b id="hTime">0:00</b>
@@ -204,7 +273,8 @@ aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-heig
     <main id="board" aria-label="カード"></main>
     <aside>
       <section class="panel">
-        <h2>めくったカード</h2>
+        <div class="flipHead"><h2>めくったカード</h2><span><b id="flipN">0</b> ／ <span id="flipMax"></span>枚</span></div>
+        <div class="dots" id="flipDots" aria-hidden="true"></div>
         <div id="flipList"></div>
         <div class="totalrow"><span style="font-size:15px">電荷の合計</span><b id="total">—</b></div>
         <p id="hint">カードをタップしてめくろう。</p>
@@ -214,7 +284,7 @@ aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-heig
         <div class="taken" id="takenList"></div>
         <p class="empty">取った組成式は、プリントの「取った組成式」の欄にも書こう。</p>
       </section>
-      <div class="bestline"><span>自己ベスト</span><b id="bestLine">まだなし</b></div>
+      <div class="bestline"><span id="bestLabel">自己ベスト</span><b id="bestLine">まだなし</b></div>
     </aside>
   </div>
 </section>
@@ -243,6 +313,18 @@ aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-heig
       <button class="btn" id="backBtn" style="min-width:320px;height:64px;font-size:22px">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>カードを裏にもどす
       </button>
+    </div>
+  </div>
+</section>
+
+<section id="nocomp" class="screen overlay" aria-label="化合物がない">
+  <div class="dialog nocomp" style="width:min(820px,100%)">
+    <div class="head"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9.5 8.5l5 5M14.5 8.5l-5 5"/></svg><h2>この組み合わせの化合物は<br>教科書に出てこない</h2><span>失敗には数えない</span></div>
+    <div class="bodyd">
+      <div class="cardsrow" id="nCards"></div>
+      <p class="explain" id="nText"></p>
+      <p class="small">失敗の回数はふえません。カードは裏にもどるので、別の組み合わせをさがそう。</p>
+      <button class="btn" id="nBackBtn" style="min-width:320px;height:64px;font-size:22px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>カードを裏にもどす</button>
     </div>
   </div>
 </section>
@@ -288,12 +370,16 @@ aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-heig
         <div class="t1"><span class="crown">👑</span>自己ベスト更新！</div>
         <div class="t2" id="rBestText"></div>
       </div>
+      <div class="unlocked" id="rUnlock"><span aria-hidden="true">🔓</span><span>ハイレベルコースが<br>選べるようになった！</span></div>
     </div>
     <div class="kv first"><span>取ったカード</span><b id="rTaken"></b></div>
     <div class="kv"><span>残ったカード</span><b id="rLeftN"></b></div>
     <div style="flex:1"></div>
     <button class="btn ghost" id="againBtn" style="height:68px;font-size:22px">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>もう一度あそぶ
+    </button>
+    <button class="btn ghost" id="homeBtn" style="height:60px;font-size:20px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>コースを選ぶ
     </button>
   </div>
   <div class="right">
@@ -311,21 +397,56 @@ aside{width:290px;flex:none;display:flex;flex-direction:column;gap:14px;min-heig
 
 <script id="logic">
 // ===== ゲームのきまり（画面を使わない部分。作成用/test_ion_logic.mjs で確かめる） =====
-// イオン: 式・電荷・名前・多原子イオンか
+// イオン: 式（中の数字は画面で下付きにする）・電荷・名前
+//   poly: 2つ以上のとき ( ) でくくる多原子イオン／complex: [ ] の錯イオン（括弧は足さない。錯塩の名前の形になる）
 const ION = {
   Na: { base: 'Na', charge: 1, name: 'ナトリウムイオン' },
   K: { base: 'K', charge: 1, name: 'カリウムイオン' },
+  NH4: { base: 'NH4', charge: 1, name: 'アンモニウムイオン', poly: true },
+  AgA: { base: '[Ag(NH3)2]', charge: 1, name: 'ジアンミン銀(Ⅰ)イオン', complex: true },
   Mg: { base: 'Mg', charge: 2, name: 'マグネシウムイオン' },
   Ca: { base: 'Ca', charge: 2, name: 'カルシウムイオン' },
+  CuA: { base: '[Cu(NH3)4]', charge: 2, name: 'テトラアンミン銅(Ⅱ)イオン', complex: true },
+  Al: { base: 'Al', charge: 3, name: 'アルミニウムイオン' },
   Cl: { base: 'Cl', charge: -1, name: '塩化物イオン' },
   OH: { base: 'OH', charge: -1, name: '水酸化物イオン', poly: true },
   F: { base: 'F', charge: -1, name: 'フッ化物イオン' },
+  NO3: { base: 'NO3', charge: -1, name: '硝酸イオン', poly: true },
   O: { base: 'O', charge: -2, name: '酸化物イオン' },
   S: { base: 'S', charge: -2, name: '硫化物イオン' },
+  SO4: { base: 'SO4', charge: -2, name: '硫酸イオン', poly: true },
+  CO3: { base: 'CO3', charge: -2, name: '炭酸イオン', poly: true },
+  PO4: { base: 'PO4', charge: -3, name: 'リン酸イオン', poly: true },
+  FeCN3: { base: '[Fe(CN)6]', charge: -3, name: 'ヘキサシアニド鉄(Ⅲ)酸イオン', complex: true },
+  FeCN4: { base: '[Fe(CN)6]', charge: -4, name: 'ヘキサシアニド鉄(Ⅱ)酸イオン', complex: true },
 };
-// 1ゲーム18枚（＋と−の合計はどちらも13）
-const DECK = { Na: 3, K: 2, Mg: 2, Ca: 2, Cl: 2, OH: 2, F: 1, O: 2, S: 2 };
-const MAX_FLIPS = 3;
+
+// 教科書・資料集に出てこない組み合わせ（めくると「化合物がない」。失敗には数えない）
+const NO_COMPOUND = new Set([
+  'NH4-OH', // アンモニア水と書く
+  'Al-CO3', // 水の中で分解する
+  ...['NH4', 'Ca', 'Al'].flatMap((c) => [`${c}-FeCN3`, `${c}-FeCN4`]),
+  ...['SO4', 'CO3', 'PO4', 'FeCN3', 'FeCN4'].map((a) => `AgA-${a}`),
+  ...['NO3', 'CO3', 'PO4', 'FeCN3', 'FeCN4'].map((a) => `CuA-${a}`),
+]);
+const hasCompound = (cat, an) => !NO_COMPOUND.has(`${cat}-${an}`);
+
+// コースの設定（山札の内訳・最大枚数・記録の保存先）はここだけで決める
+const COURSE = {
+  normal: {
+    id: 'normal', label: '通常コース', maxFlips: 3, storeKey: 'ionShinkei.v1',
+    deck: { Na: 3, K: 2, Mg: 2, Ca: 2, Cl: 2, OH: 2, F: 1, O: 2, S: 2 }, // 18枚、＋−とも13
+  },
+  high: {
+    id: 'high', label: 'ハイレベルコース', maxFlips: 5, storeKey: 'ionShinkei.high.v1',
+    // 24枚、＋−とも17。13種類（CO₃²⁻・[Fe(CN)₆]³⁻ は入れない）。でたらめな順に取っても約35%で全部取りきれる
+    deck: { Na: 7, K: 1, NH4: 1, Ca: 1, Al: 1, AgA: 1, CuA: 1, Cl: 4, OH: 3, NO3: 1, SO4: 1, PO4: 1, FeCN4: 1 },
+  },
+};
+const DECK = COURSE.normal.deck;
+// ハイレベルコースの鍵：通常コースを失敗3回以内で終えると開く
+const UNLOCK = { storeKey: 'ionShinkei.highUnlocked.v1', maxMisses: 3 };
+const unlocksHigh = (result) => result.misses <= UNLOCK.maxMisses;
 
 function shuffle(list) {
   const a = [...list];
@@ -336,51 +457,79 @@ function shuffle(list) {
   return a;
 }
 
-function buildDeck() {
-  return shuffle(Object.entries(DECK).flatMap(([k, n]) => Array(n).fill(k)));
+function buildDeck(course = COURSE.normal) {
+  return shuffle(Object.entries(course.deck).flatMap(([k, n]) => Array(n).fill(k)));
 }
 
-// めくったイオン（めくった順）から、続ける／成功／失敗を決める
-function judgeFlip(ions) {
+// めくったイオン（めくった順）から、続ける／成功／失敗／化合物がない を決める
+function judgeFlip(ions, course = COURSE.normal) {
   const sum = ions.reduce((s, i) => s + i.charge, 0);
   if (ions.length === 2) {
-    const pos = ions.filter((i) => i.charge > 0).length;
-    if (pos === 2) return { status: 'miss', reason: 'pospos' };
-    if (pos === 0) return { status: 'miss', reason: 'negneg' };
+    const pos = ions.filter((i) => i.charge > 0);
+    if (pos.length === 2) return { status: 'miss', reason: 'pospos' };
+    if (pos.length === 0) return { status: 'miss', reason: 'negneg' };
+    // 陽と陰が1枚ずつそろった時点で、教科書にある組み合わせかを先に見る
+    const neg = ions.find((i) => i.charge < 0);
+    if (!hasCompound(pos[0].key, neg.key)) return { status: 'nocompound' };
   }
   if (new Set(ions.map((i) => i.key)).size > 2) return { status: 'miss', reason: 'third' };
   if (ions.length >= 2 && sum === 0) return { status: 'complete' };
-  if (ions.length >= MAX_FLIPS) return { status: 'miss', reason: 'notzero' };
+  if (ions.length >= course.maxFlips) return { status: 'miss', reason: 'notzero' };
   return { status: 'continue' };
 }
 
-// 組成式の部品 [文字, 下付きの数] の並び
-function formulaParts(cat, an, nCat, nAn, paren = true) {
+// 組成式の部品 [文字, 下付きの数] の並び（文字の中の数字も画面では下付き）
+//   paren=false：多原子イオンの ( ) の付け忘れ／bracket=false：錯イオンの [ ] の付け忘れ（どちらも4択のまちがい用）
+function formulaParts(cat, an, nCat, nAn, paren = true, bracket = true) {
   const part = (key, n) => {
-    const { base, poly } = ION[key];
+    const { poly } = ION[key];
+    const base = bracket ? ION[key].base : ION[key].base.replace(/^\[(.*)\]$/, '$1');
     if (n === 1) return [base, ''];
     return [poly && paren ? `(${base})` : base, String(n)];
   };
   return [part(cat, nCat), part(an, nAn)];
 }
 
-// 陽イオンと陰イオンから組成式と名前（価数は1か2なので、これで最小の整数比になる）
+const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+
+// 陽イオンと陰イオンから組成式と名前。数は価数の最小公倍数でそろえる（Al³⁺ と PO₄³⁻ は 1：1）
 function compound(cat, an) {
   const zc = ION[cat].charge;
   const za = -ION[an].charge;
-  const [nCat, nAn] = zc === za ? [1, 1] : [za, zc];
-  const name = ION[an].name.replace(/物イオン$/, '') + ION[cat].name.replace(/イオン$/, '');
+  const lcm = (zc * za) / gcd(zc, za);
+  const nCat = lcm / zc;
+  const nAn = lcm / za;
+  const catStem = ION[cat].name.replace(/イオン$/, '');
+  const anName = ION[an].name;
+  // 錯イオンが陽イオンの錯塩は「テトラアンミン銅(Ⅱ)硫酸塩」「ジアンミン銀(Ⅰ)塩化物」の形
+  const name = ION[cat].complex
+    ? catStem + (anName.endsWith('物イオン') ? anName.replace(/イオン$/, '') : anName.replace(/イオン$/, '塩'))
+    : anName.replace(/物?イオン$/, '') + catStem;
   return { parts: formulaParts(cat, an, nCat, nAn), name, nCat, nAn };
 }
 
-// 4択：正解1つ＋よくあるまちがい3つ（数の付け忘れ・逆・約分し忘れ、OH は括弧の付け忘れ）
+// 4択：正解1つ＋よくあるまちがい3つ
+//   優先：( ) の付け忘れ → [ ] の付け忘れ → 比の逆 → 約分し忘れ → 数の付け忘れ（1：1）→ 残りは決まった順の比
+const FILL_RATIOS = [[1, 2], [2, 1], [2, 2], [2, 3], [3, 2], [3, 1], [1, 3]];
+const partsText = (parts) => parts.map(([t, n]) => `${t}_${n}`).join('');
+
 function choicesFor(cat, an) {
   const right = compound(cat, an);
-  const ratios = [[1, 1], [1, 2], [2, 1], [2, 2]].filter(([c, a]) => c !== right.nCat || a !== right.nAn);
-  let wrong = ratios.map(([c, a]) => formulaParts(cat, an, c, a));
-  if (ION[an].poly && right.nAn === 2) {
-    wrong = [formulaParts(cat, an, right.nCat, 2, false), formulaParts(cat, an, 1, 1), formulaParts(cat, an, 2, 1)];
-  }
+  const zc = ION[cat].charge;
+  const za = -ION[an].charge;
+  const needsParen = (key, n) => ION[key].poly && n > 1;
+  const candidates = [
+    ...(needsParen(cat, right.nCat) || needsParen(an, right.nAn) ? [formulaParts(cat, an, right.nCat, right.nAn, false)] : []),
+    ...(ION[cat].complex || ION[an].complex ? [formulaParts(cat, an, right.nCat, right.nAn, true, false)] : []),
+    ...[[right.nAn, right.nCat], [za, zc], [1, 1], ...FILL_RATIOS].map(([c, a]) => formulaParts(cat, an, c, a)),
+  ];
+  const seen = new Set([partsText(right.parts)]);
+  const wrong = candidates.filter((p) => {
+    const t = partsText(p);
+    if (seen.has(t)) return false;
+    seen.add(t);
+    return true;
+  }).slice(0, 3);
   return shuffle([{ parts: right.parts, correct: true }, ...wrong.map((parts) => ({ parts, correct: false }))]);
 }
 
@@ -392,26 +541,27 @@ function isBetter(cur, best) {
 }
 
 // 残りのカードで、取れる組み合わせが1つでもあるか
-function canTakeAny(keys) {
+function canTakeAny(keys, course = COURSE.normal) {
   const count = (k) => keys.filter((x) => x === k).length;
   const cats = Object.keys(ION).filter((k) => ION[k].charge > 0);
   const ans = Object.keys(ION).filter((k) => ION[k].charge < 0);
   return cats.some((c) => ans.some((a) => {
+    if (!hasCompound(c, a)) return false;
     const { nCat, nAn } = compound(c, a);
-    return count(c) >= nCat && count(a) >= nAn;
+    return nCat + nAn <= course.maxFlips && count(c) >= nCat && count(a) >= nAn;
   }));
 }
 </script>
 
 <script>
 {
-  // ===== 記録（iPad の中に保存。あとで送信先を足すときはこの2つの関数だけを直す） =====
-  const STORE_KEY = 'ionShinkei.v1';
+  // ===== 記録（iPad の中に保存。あとで送信先を足すときは loadRecords・saveResult だけを直す） =====
+  // 保存先はコースごと（COURSE.*.storeKey）。ハイレベルの鍵は UNLOCK.storeKey に別に残す
   const EMPTY_RECORDS = { best: null, last: null, plays: 0 };
 
-  function loadRecords() {
+  function loadRecords(course) {
     try {
-      const raw = localStorage.getItem(STORE_KEY);
+      const raw = localStorage.getItem(course.storeKey);
       const r = raw ? JSON.parse(raw) : null;
       return r && typeof r === 'object' ? { ...EMPTY_RECORDS, ...r } : { ...EMPTY_RECORDS };
     } catch (e) {
@@ -420,16 +570,30 @@ function canTakeAny(keys) {
     }
   }
 
-  function saveResult(result) {
-    const rec = loadRecords();
+  // 結果を保存し、自己ベストを更新したか・鍵が今開いたかを返す
+  function saveResult(course, result) {
+    const rec = loadRecords(course);
     const isNew = isBetter(result, rec.best);
     const next = { best: isNew ? result : rec.best, last: result, plays: rec.plays + 1 };
+    const wasUnlocked = isHighUnlocked();
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(next));
+      localStorage.setItem(course.storeKey, JSON.stringify(next));
+      if (course.id === 'normal' && unlocksHigh(result) && !wasUnlocked) localStorage.setItem(UNLOCK.storeKey, '1');
     } catch (e) {
       console.warn('記録を保存できませんでした', e);
     }
-    return { isNew, prevBest: rec.best };
+    return { isNew, prevBest: rec.best, justUnlocked: !wasUnlocked && isHighUnlocked() };
+  }
+
+  // 鍵：保存した印があるか、前から通常コースの自己ベストが失敗3回以内なら開いている
+  function isHighUnlocked() {
+    try {
+      if (localStorage.getItem(UNLOCK.storeKey) === '1') return true;
+    } catch (e) {
+      console.warn('鍵を読めませんでした', e);
+    }
+    const best = loadRecords(COURSE.normal).best;
+    return Boolean(best && unlocksHigh(best));
   }
 
   // ===== 表示の部品 =====
@@ -445,19 +609,25 @@ function canTakeAny(keys) {
     const z = Math.abs(ION[key].charge);
     return (z === 1 ? '' : z) + colorOf(key).sign;
   };
-  const symHtml = (key) => `${ION[key].base}<sup>${chargeText(key)}</sup>`;
-  const formulaHtml = (parts) => parts.map(([t, n]) => t + (n ? `<sub>${n}</sub>` : '')).join('');
+  // 式の中の数字（NH4・[Cu(NH3)4] の 4 など）はすべて下付き
+  const subDigits = (t) => t.replace(/(\d+)/g, '<sub>$1</sub>');
+  const symHtml = (key) => `${subDigits(ION[key].base)}<sup>${chargeText(key)}</sup>`;
+  const formulaHtml = (parts) => parts.map(([t, n]) => subDigits(t) + (n ? `<sub>${n}</sub>` : '')).join('');
   const signed = (n) => (n > 0 ? `＋${n}` : n < 0 ? `−${-n}` : '0');
   const fmtTime = (s) => `${Math.floor(s / 60)}分${String(s % 60).padStart(2, '0')}秒`;
   const fmtClock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   const recText = (r) => `失敗 ${r.misses}回・${fmtTime(r.seconds)}`;
+  // 錯イオンの名前は2行（テトラアンミン／銅(Ⅱ)イオン）
+  const nameHtml = (key) => ION[key].name.replace(/(アンミン|シアニド)/, '$1<br>');
 
   function faceHtml(key, withName = true) {
     const c = colorOf(key);
-    const badges = Array(Math.abs(ION[key].charge)).fill(`<span class="badge" style="color:${c.ink}">${c.sign}</span>`).join('');
-    return `<div class="face" style="border-color:${c.band}">
-      <div class="band" style="background:${c.band}"><span>${c.kind}</span><span class="badges">${badges}</span></div>
-      <div class="body"><div class="sym" style="color:${c.ink}">${symHtml(key)}</div>${withName ? `<div class="name">${ION[key].name}</div>` : ''}</div>
+    const z = Math.abs(ION[key].charge);
+    const badges = Array(z).fill(`<span class="badge" style="color:${c.ink}">${c.sign}</span>`).join('');
+    const size = ION[key].complex ? ' cx' : ION[key].base.length > 2 ? ' poly' : '';
+    return `<div class="face${size}" style="border-color:${c.band}">
+      <div class="band" style="background:${c.band}"><span>${c.kind}</span><span class="badges${z >= 3 ? ' many' : ''}">${badges}</span></div>
+      <div class="body"><div class="sym" style="color:${c.ink}">${symHtml(key)}</div>${withName ? `<div class="name">${nameHtml(key)}</div>` : ''}</div>
     </div>`;
   }
   const miniHtml = (key) => `<div class="mini">${faceHtml(key, false)}</div>`;
@@ -467,21 +637,32 @@ function canTakeAny(keys) {
     <g fill="#9370db"><circle cx="30" cy="30" r="5"/><circle cx="90" cy="70" r="5"/><circle cx="30" cy="110" r="5"/><circle cx="90" cy="150" r="5"/></g>
     <g fill="#b0c4de"><circle cx="45" cy="30" r="3"/><circle cx="75" cy="70" r="3"/><circle cx="45" cy="110" r="3"/><circle cx="75" cy="150" r="3"/></g></svg>`;
 
-  const RULES = [
-    'カードをタップしてめくる。電荷の合計が <b>0</b> になるまでめくる（最大 3 枚）。',
-    '0 になったら、正しい組成式を 4 つから選ぶ。当たればカードが取れる。',
-    '失敗：陽イオンどうし／陰イオンどうし／3種類目のイオン／3枚めくっても 0 にならない／組成式の選びまちがい。',
-    '取れる組み合わせがなくなったら終わり。<b>失敗の回数が少ないほどよい。</b>同じ回数なら、時間が短いほうが上。',
-  ];
-  const rulesHtml = RULES.map((r, i) => `<li><span class="no">${i + 1}</span><span>${r}</span></li>`).join('');
+  function rulesHtml(course) {
+    const n = course.maxFlips;
+    const rules = [
+      `カードをタップしてめくる。電荷の合計が <b>0</b> になるまでめくる（最大 ${n} 枚）。`,
+      '0 になったら、正しい組成式を 4 つから選ぶ。当たればカードが取れる。',
+      `失敗：陽イオンどうし／陰イオンどうし／3種類目のイオン／${n}枚めくっても 0 にならない／組成式の選びまちがい。`,
+      ...(course.id === 'high' ? ['陽イオンと陰イオンが1枚ずつそろったとき、教科書に出てこない組み合わせなら、カードは裏にもどる（失敗には数えない）。'] : []),
+      '取れる組み合わせがなくなったら終わり。<b>失敗の回数が少ないほどよい。</b>同じ回数なら、時間が短いほうが上。',
+    ];
+    return rules.map((r, i) => `<li><span class="no">${i + 1}</span><span>${r}</span></li>`).join('');
+  }
 
   const MISS_TEXT = {
     pospos: ['陽イオンどうし', '＋どうしは引き合わないので、電荷の合計は 0 にならない。<br>陽イオンと陰イオンを1枚ずつめくろう。'],
     negneg: ['陰イオンどうし', '−どうしは引き合わないので、電荷の合計は 0 にならない。<br>陽イオンと陰イオンを1枚ずつめくろう。'],
-    third: ['3種類目のイオン', '使えるイオンは2種類まで。<br>3枚目は、もうめくったイオンと同じ種類を探そう。'],
-    notzero: ['3枚で 0 にならない', '3枚めくっても、電荷の合計が 0 にならなかった。<br>どちらのイオンが2つ必要か、価数から考えよう。'],
+    third: ['3種類目のイオン', '使えるイオンは2種類まで。<br>次の1枚は、もうめくったイオンと同じ種類を探そう。'],
+    notzero: ['0 にならない', 'めくれる枚数をこえても、電荷の合計が 0 にならなかった。<br>どちらのイオンがいくつ必要か、価数から考えよう。'],
     formula: ['組成式の選びまちがい', ''],
   };
+
+  // 「化合物がない」の説明（組み合わせごと。ほかは共通の文）
+  const NO_COMPOUND_TEXT = {
+    'NH4-OH': 'NH<sub>4</sub><sup>+</sup> と OH<sup>−</sup> は、水の中で NH<sub>3</sub> と H<sub>2</sub>O に分かれる。<br>そのため「NH<sub>4</sub>OH」とは書かず、<b>アンモニア水</b> とよぶ。',
+    'Al-CO3': 'Al<sup>3+</sup> と CO<sub>3</sub><sup>2−</sup> は、水の中で分解してしまい、この化合物はできない。',
+  };
+  const NO_COMPOUND_DEFAULT = 'この2つのイオンの組み合わせは、教科書・資料集には出てこない。';
 
   // ===== ゲームの状態 =====
   let game = null;
@@ -501,21 +682,44 @@ function canTakeAny(keys) {
     $(id).classList.toggle('on', on);
   }
 
-  function renderRecords() {
-    const rec = loadRecords();
-    const row = (label, r, big) => `<div class="recrow"><span style="font-size:16px">${label}</span>${r
+  function recRow(label, r, big) {
+    return `<div class="recrow"><span style="font-size:16px">${label}</span>${r
       ? `<span class="v${big ? ' big' : ''}">${big ? '<span class="crown">👑</span>' : ''}失敗 ${r.misses}回<span class="t">${fmtTime(r.seconds)}</span></span>`
       : '<span class="v" style="font-size:16px;font-weight:400;color:#4a5568">まだなし</span>'}</div>`;
-    $('records').innerHTML = row('自己ベスト', rec.best, true) + row('前回', rec.last, false)
-      + `<div class="recrow"><span style="font-size:16px">遊んだ回数</span><span class="v">${rec.plays}回</span></div>`;
-    $('bestLine').innerHTML = rec.best ? `<span class="crown">👑</span>失敗 ${rec.best.misses}回・${fmtTime(rec.best.seconds)}` : 'まだなし';
   }
 
-  function startGame() {
-    game = { cards: buildDeck(), flipped: [], taken: new Set(), compounds: [], misses: 0, startedAt: Date.now(), busy: false };
+  function renderStart() {
+    const unlocked = isHighUnlocked();
+    $('startHigh').style.display = unlocked ? '' : 'none';
+    $('lockedHigh').style.display = unlocked ? 'none' : '';
+    const norm = loadRecords(COURSE.normal);
+    const high = loadRecords(COURSE.high);
+    const CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const goal = unlocked ? `<span class="clear">${CHECK}クリア</span>`
+      : norm.best ? `<span class="goal">あと ${norm.best.misses - UNLOCK.maxMisses}回 へらそう</span>`
+        : `<span class="goal">失敗${UNLOCK.maxMisses}回以内が目標</span>`;
+    $('recNormal').innerHTML = recRow('自己ベスト', norm.best, true)
+      + `<div class="recrow"><span style="font-size:16px">遊んだ回数</span><span class="v">${norm.plays}回</span></div>`
+      + `<div class="recrow"><span style="font-size:16px">ハイレベルへの条件</span>${goal}</div>`;
+    $('recHigh').innerHTML = recRow('自己ベスト', high.best, true)
+      + `<div class="recrow"><span style="font-size:16px">遊んだ回数</span><span class="v">${high.plays}回</span></div>`;
+  }
+
+  function renderBestLine() {
+    const best = loadRecords(game.course).best;
+    $('bestLabel').textContent = game.course.id === 'high' ? '自己ベスト（ハイレベル）' : '自己ベスト';
+    $('bestLine').innerHTML = best ? `<span class="crown">👑</span>失敗 ${best.misses}回・${fmtTime(best.seconds)}` : 'まだなし';
+  }
+
+  function startGame(course) {
+    game = { course, cards: buildDeck(course), flipped: [], taken: new Set(), compounds: [], misses: 0, startedAt: Date.now(), busy: false };
     $('board').innerHTML = game.cards.map((key, i) => `<button class="card" data-i="${i}" aria-label="カード ${i + 1}">
       <div class="back">${BACK_SVG}</div>${faceHtml(key)}</button>`).join('');
-    renderRecords();
+    $('hTag').style.display = course.id === 'high' ? '' : 'none';
+    $('flipMax').textContent = course.maxFlips;
+    $('flipDots').innerHTML = '<span></span>'.repeat(course.maxFlips);
+    $('rulesGame').innerHTML = rulesHtml(course);
+    renderBestLine();
     renderSide();
     show('start', false);
     show('result', false);
@@ -528,15 +732,20 @@ function canTakeAny(keys) {
 
   function renderSide() {
     const keys = flippedKeys();
+    const max = game.course.maxFlips;
     $('hMiss').textContent = game.misses;
     $('hLeft').textContent = remainingKeys().length;
+    $('flipN').textContent = keys.length;
+    [...$('flipDots').children].forEach((d, n) => d.classList.toggle('on', n < keys.length));
+    $('flipList').classList.toggle('long', keys.length > 3 || keys.some((k) => ION[k].complex));
     $('flipList').innerHTML = keys.map((k) => `<span style="color:${colorOf(k).ink}">${symHtml(k)}</span>`).join('<span class="plus">＋</span>');
     const sum = keys.reduce((s, k) => s + ION[k].charge, 0);
     $('total').textContent = keys.length ? signed(sum) : '—';
     $('total').style.color = sum > 0 ? COLOR.pos.ink : sum < 0 ? COLOR.neg.ink : '#483d8b';
+    const rest = max - keys.length;
     $('hint').textContent = keys.length === 0 ? 'カードをタップしてめくろう。'
       : keys.length === 1 ? 'もう1枚めくろう。'
-      : 'まだ 0 ではない。もう1枚めくろう（あと1枚まで）';
+      : `まだ 0 ではない。もう1枚めくろう（あと${rest}枚まで）`;
     $('takenList').innerHTML = game.compounds.map((c) => `<div class="chip"><div class="f">${formulaHtml(c.parts)}</div><div class="n">${c.name}</div></div>`).join('');
   }
 
@@ -546,15 +755,16 @@ function canTakeAny(keys) {
     $('board').children[i].classList.add('up');
     renderSide();
     const ions = flippedKeys().map((key) => ({ key, ...ION[key] }));
-    const result = judgeFlip(ions);
+    const result = judgeFlip(ions, game.course);
     if (result.status === 'continue') return;
     game.busy = true;
-    later(() => (result.status === 'complete' ? openQuiz() : openMiss(result.reason)), FLIP_DELAY_MS);
+    const next = { complete: openQuiz, nocompound: openNoCompound }[result.status] ?? (() => openMiss(result.reason));
+    later(next, FLIP_DELAY_MS);
   }
 
-  function equationHtml(keys) {
+  function equationHtml(keys, note = '') {
     const sum = keys.reduce((s, k) => s + ION[k].charge, 0);
-    return `<div class="eq">${keys.map((k) => `（${signed(ION[k].charge)}）`).join('＋')}<br>＝ <b style="color:${sum === 0 ? '#483d8b' : '#b22222'}">${signed(sum)}</b></div>`;
+    return `<div class="eq">${keys.map((k) => `（${signed(ION[k].charge)}）`).join('＋')}<br>＝ <b style="color:${sum === 0 ? '#483d8b' : '#b22222'}">${signed(sum)}</b>${note}</div>`;
   }
 
   function pairOf(keys) {
@@ -569,6 +779,9 @@ function canTakeAny(keys) {
     $('qMiss').textContent = `失敗 ${game.misses}回`;
     $('qCards').innerHTML = keys.map(miniHtml).join('') + equationHtml(keys);
     $('choices').innerHTML = choices.map((c, n) => `<button class="choice" data-n="${n}"><span class="letter">${'ABCD'[n]}</span><span class="f">${formulaHtml(c.parts)}</span></button>`).join('');
+    // 錯イオンなど長い式は文字を小さく
+    const long = choices.some((c) => formulaHtml(c.parts).replace(/<[^>]+>/g, '').length > 9);
+    [...$('choices').querySelectorAll('.f')].forEach((f) => { f.style.fontSize = long ? '28px' : ''; });
     $('choices').onclick = (e) => {
       const btn = e.target.closest('.choice');
       if (!btn || answered) return;
@@ -594,7 +807,7 @@ function canTakeAny(keys) {
     game.compounds.push(compound(cat, an));
     game.busy = false;
     renderSide();
-    if (!canTakeAny(remainingKeys())) {
+    if (!canTakeAny(remainingKeys(), game.course)) {
       game.busy = true;
       later(finishGame, FLIP_DELAY_MS);
     }
@@ -618,8 +831,18 @@ function canTakeAny(keys) {
     show('miss');
   }
 
-  function closeMiss() {
-    show('miss', false);
+  // 教科書に出てこない組み合わせ（失敗に数えない）
+  function openNoCompound() {
+    const keys = flippedKeys();
+    const { cat, an } = pairOf(keys);
+    const sum = keys.reduce((s, k) => s + ION[k].charge, 0);
+    $('nCards').innerHTML = keys.map(miniHtml).join('') + equationHtml(keys, sum === 0 ? '<span style="font-size:16px">　電荷は 0 だけど…</span>' : '');
+    $('nText').innerHTML = NO_COMPOUND_TEXT[`${cat}-${an}`] ?? NO_COMPOUND_DEFAULT;
+    show('nocomp');
+  }
+
+  function backCards(dialogId) {
+    show(dialogId, false);
     game.flipped.forEach((i) => $('board').children[i].classList.remove('up'));
     game.flipped = [];
     game.busy = false;
@@ -629,51 +852,59 @@ function canTakeAny(keys) {
   function finishGame() {
     clearInterval(timerId);
     const result = { misses: game.misses, seconds: elapsed() };
-    const { isNew, prevBest } = saveResult(result);
+    const { isNew, prevBest, justUnlocked } = saveResult(game.course, result);
     const left = remainingKeys();
     $('rHead').innerHTML = left.length ? '取れる組み合わせが<br>なくなった！' : '全部のカードを<br>取った！';
     $('rMiss').textContent = result.misses;
     $('rTime').textContent = fmtTime(result.seconds);
     $('rBest').style.display = isNew ? '' : 'none';
     $('rBestText').textContent = prevBest ? `${recText(prevBest)} → ${result.misses}回・${fmtTime(result.seconds)}` : 'はじめての記録';
+    $('rUnlock').style.display = justUnlocked ? '' : 'none';
     $('rTaken').textContent = `${game.cards.length - left.length}枚`;
     $('rLeftN').textContent = `${left.length}枚`;
     $('rTakenHead').textContent = `取った組成式（${game.compounds.length}つ）`;
     $('rTakenList').innerHTML = game.compounds.map((c) => `<div class="chip"><div class="f">${formulaHtml(c.parts)}</div><div class="n">${c.name}</div></div>`).join('');
     $('rLeftBox').style.display = left.length ? '' : 'none';
     $('rLeftCards').innerHTML = left.map(miniHtml).join('');
-    $('rLeftText').innerHTML = `<b style="color:#483d8b;font-size:19px">残ったカード ${left.length}枚</b><br>このカードでは、電荷の合計が 0 になる組み合わせを作れない。`;
-    renderRecords();
+    $('rLeftText').innerHTML = `<b style="color:#483d8b;font-size:19px">残ったカード ${left.length}枚</b><br>このカードでは、取れる組み合わせを作れない。`;
     show('game', false);
     show('result');
   }
 
-  // カードの大きさを画面に合わせる
+  // カードの大きさを画面に合わせる（6列。行はカードの枚数で決まる）
+  const COLS = 6;
   function fitCards() {
     const board = $('board');
-    if (!board.clientWidth) return;
+    if (!board.clientWidth || !game) return;
+    const rows = Math.ceil(game.cards.length / COLS);
     const W = board.clientWidth;
     const H = board.clientHeight;
     const gap = Math.max(8, Math.min(16, W * 0.016));
-    const cw = Math.floor(Math.min((W - 5 * gap) / 6, ((H - 2 * gap) / 3) * 63 / 88));
+    const cw = Math.floor(Math.min((W - (COLS - 1) * gap) / COLS, ((H - (rows - 1) * gap) / rows) * 63 / 88));
     document.documentElement.style.setProperty('--cw', `${cw}px`);
     document.documentElement.style.setProperty('--gap', `${gap}px`);
   }
 
-  // ===== はじめに =====
-  $('demo').innerHTML = `${miniHtml('Na')}<span class="sym">＋</span>${miniHtml('Cl')}<span class="sym">→</span>
-    <div class="txt">電荷の合計 <b style="font-size:30px;color:#ffd700">0</b><br>組成式は <b style="font-size:30px">NaCl</b></div>`;
-  $('rulesStart').innerHTML = rulesHtml;
-  $('rulesGame').innerHTML = rulesHtml;
-  renderRecords();
+  function goHome() {
+    renderStart();
+    show('game', false);
+    show('result', false);
+    show('start');
+  }
 
-  $('startBtn').addEventListener('click', startGame);
-  $('againBtn').addEventListener('click', startGame);
+  // ===== はじめに =====
+  renderStart();
+
+  $('startNormal').addEventListener('click', () => startGame(COURSE.normal));
+  $('startHigh').addEventListener('click', () => startGame(COURSE.high));
+  $('againBtn').addEventListener('click', () => startGame(game.course));
+  $('homeBtn').addEventListener('click', goHome);
   $('board').addEventListener('click', (e) => {
     const card = e.target.closest('.card');
     if (card) onCardTap(Number(card.dataset.i));
   });
-  $('backBtn').addEventListener('click', closeMiss);
+  $('backBtn').addEventListener('click', () => backCards('miss'));
+  $('nBackBtn').addEventListener('click', () => backCards('nocomp'));
   $('rulesBtn').addEventListener('click', () => show('rulesDlg'));
   $('rulesClose').addEventListener('click', () => show('rulesDlg', false));
   // 「はじめから」と「中断」は同じ確認ダイアログを使う。どちらも記録は残さない
@@ -693,9 +924,7 @@ function canTakeAny(keys) {
   function quitGame() {
     clearInterval(timerId);
     game.ended = true;
-    renderRecords();
-    show('game', false);
-    show('start');
+    goHome();
   }
 
   $('restartBtn').addEventListener('click', () => openConfirm('restart'));
@@ -705,8 +934,9 @@ function canTakeAny(keys) {
     show('confirmDlg', false);
     show('quiz', false);
     show('miss', false);
+    show('nocomp', false);
     if (confirmMode === 'quit') quitGame();
-    else startGame();
+    else startGame(game.course);
   });
   const boardObserver = new ResizeObserver(fitCards);
   boardObserver.observe($('board'));
